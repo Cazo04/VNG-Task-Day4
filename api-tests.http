@@ -1,0 +1,144 @@
+### Todo API Testing with REST Client
+### Base URL for local development
+@baseUrl = http://localhost:8080/api/todos
+
+### 1. Get all todos
+GET {{baseUrl}}
+Accept: application/json
+
+###
+
+### 2. Get a specific todo by ID
+GET {{baseUrl}}/1
+Accept: application/json
+
+###
+
+### 3. Create a new todo
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Learn REST Client",
+  "completed": false
+}
+
+###
+
+### 4. Create another todo
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Test Todo API",
+  "completed": true
+}
+
+###
+
+### 5. Update an existing todo
+PUT {{baseUrl}}/1
+Content-Type: application/json
+
+{
+  "title": "Learn Spring Boot - Updated",
+  "completed": true
+}
+
+###
+
+### 6. Update a todo with partial completion
+PUT {{baseUrl}}/2
+Content-Type: application/json
+
+{
+  "title": "Build REST API - In Progress",
+  "completed": false
+}
+
+###
+
+### 7. Delete a todo
+DELETE {{baseUrl}}/3
+
+###
+
+### 8. Try to get a non-existent todo (should return 404)
+GET {{baseUrl}}/999
+Accept: application/json
+
+###
+
+### 9. Try to update a non-existent todo (should return 404)
+PUT {{baseUrl}}/999
+Content-Type: application/json
+
+{
+  "title": "Non-existent todo",
+  "completed": false
+}
+
+###
+
+### 10. Try to delete a non-existent todo (should return 404)
+DELETE {{baseUrl}}/999
+
+###
+
+### 11. Create a todo with invalid data (empty title - should return 400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "completed": false
+}
+
+###
+
+### 12. Create a todo with missing title field (should return 400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "completed": false
+}
+
+###
+
+### 13. Create multiple todos for testing
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Write documentation",
+  "completed": false
+}
+
+###
+
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Deploy application",
+  "completed": false
+}
+
+###
+
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Code review",
+  "completed": true
+}
+
+###
+
+### 14. Get all todos again to see the updated list
+GET {{baseUrl}}
+Accept: application/json
+
+###
